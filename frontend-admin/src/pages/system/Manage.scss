@@ -1,0 +1,640 @@
+.manage-page {
+  padding: 24px;
+  min-height: calc(100vh - 64px);
+  background: transparent;
+  position: relative;
+
+  .page-header {
+    margin-bottom: 24px;
+
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .header-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        color: #fff;
+      }
+    }
+  }
+
+  .search-card {
+    margin-bottom: 20px;
+    border-radius: 16px !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2) !important;
+
+    .ant-card-body {
+      padding: 20px 24px;
+    }
+
+    .ant-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .ant-form-item {
+      margin-bottom: 0;
+      margin-right: 0 !important;
+    }
+
+    // 统一输入框高度
+    .ant-input-affix-wrapper {
+      min-width: 180px;
+      height: 40px !important;
+      border-radius: 10px !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      
+      &:hover, &:focus, &.ant-input-affix-wrapper-focused {
+        border-color: rgba(102, 126, 234, 0.5) !important;
+        box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1) !important;
+      }
+
+      // 内部 input 去掉 border
+      .ant-input {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        height: 100% !important;
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.4);
+        }
+      }
+    }
+
+    .ant-input:not(.ant-input-affix-wrapper .ant-input) {
+      min-width: 180px;
+      height: 40px !important;
+      border-radius: 10px !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      
+      &:hover, &:focus {
+        border-color: rgba(102, 126, 234, 0.5) !important;
+        box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1) !important;
+      }
+
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+      }
+    }
+
+    .ant-select {
+      min-width: 140px;
+      height: 40px !important;
+      
+      .ant-select-selector {
+        height: 40px !important;
+        border-radius: 10px !important;
+        background: rgba(255, 255, 255, 0.06) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        padding: 0 11px !important;
+        
+        .ant-select-selection-search {
+          inset-inline-start: 11px;
+          inset-inline-end: 11px;
+        }
+        
+        .ant-select-selection-item,
+        .ant-select-selection-placeholder {
+          line-height: 38px !important;
+        }
+      }
+
+      &:hover .ant-select-selector {
+        border-color: rgba(102, 126, 234, 0.5) !important;
+      }
+    }
+
+    .ant-btn {
+      height: 40px !important;
+      padding: 0 24px;
+      border-radius: 10px !important;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .ant-btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.35);
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.45);
+      }
+    }
+  }
+
+  .table-card {
+    border-radius: 16px !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2) !important;
+    overflow: hidden;
+
+    .ant-card-head {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px 24px;
+      min-height: auto;
+
+      .ant-card-head-title {
+        color: #fff;
+        font-weight: 600;
+      }
+    }
+
+    .ant-card-body {
+      padding: 0;
+    }
+
+    .table-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+      .toolbar-left {
+        display: flex;
+        gap: 12px;
+      }
+
+      .add-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+      }
+    }
+
+    .ant-table {
+      background: transparent !important;
+
+      .ant-table-container,
+      .ant-table-content,
+      table {
+        background: transparent !important;
+      }
+
+      // 固定列背景色 - 必须覆盖透明背景
+      td.ant-table-cell-fix-left,
+      td.ant-table-cell-fix-right,
+      th.ant-table-cell-fix-left,
+      th.ant-table-cell-fix-right {
+        background: #12122a !important;
+      }
+
+      // 隐藏固定列的阴影
+      .ant-table-cell-fix-left-last::after,
+      .ant-table-cell-fix-right-first::after {
+        box-shadow: none !important;
+      }
+
+      .ant-table-thead > tr > th.ant-table-cell-fix-right {
+        background: #1a1a3a !important;
+      }
+
+      .ant-table-tbody > tr > td.ant-table-cell-fix-right {
+        background: #12122a !important;
+      }
+
+      .ant-table-tbody > tr:hover > td.ant-table-cell-fix-right {
+        background: #1e1e42 !important;
+      }
+
+      .ant-table-thead > tr > th {
+        background: rgba(255, 255, 255, 0.04) !important;
+        color: rgba(255, 255, 255, 0.6) !important;
+        font-weight: 600;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+        padding: 16px 20px;
+
+        &::before {
+          display: none !important;
+        }
+      }
+
+      .ant-table-tbody {
+        background: transparent !important;
+
+        > tr {
+          transition: all 0.3s ease;
+          background: transparent !important;
+          animation: tableRowFadeIn 0.3s ease-out both;
+
+          @for $i from 1 through 20 {
+            &:nth-child(#{$i}) {
+              animation-delay: #{$i * 0.03}s;
+            }
+          }
+
+          > td {
+            background: transparent !important;
+            color: rgba(255, 255, 255, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+            padding: 18px 20px;
+            font-size: 14px;
+            
+            // 固定列必须有实色背景
+            &.ant-table-cell-fix-right,
+            &.ant-table-cell-fix-left {
+              background: #12122a !important;
+            }
+          }
+
+          &:hover > td {
+            background: rgba(102, 126, 234, 0.06) !important;
+            
+            &.ant-table-cell-fix-right,
+            &.ant-table-cell-fix-left {
+              background: #1e1e42 !important;
+            }
+          }
+
+          &:last-child > td {
+            border-bottom: none !important;
+          }
+        }
+      }
+
+      // 空状态
+      .ant-table-placeholder {
+        background: transparent !important;
+
+        .ant-table-cell {
+          background: transparent !important;
+          border-bottom: none !important;
+        }
+      }
+    }
+
+    // 分页器
+    .ant-pagination {
+      padding: 16px 24px;
+      margin: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+      .ant-pagination-total-text {
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .ant-pagination-item {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        
+        a {
+          color: rgba(255, 255, 255, 0.7);
+        }
+
+        &:hover {
+          border-color: rgba(102, 126, 234, 0.5);
+          a {
+            color: #667eea;
+          }
+        }
+
+        &-active {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          border-color: transparent;
+          
+          a {
+            color: #fff;
+          }
+
+          &:hover a {
+            color: #fff;
+          }
+        }
+      }
+
+      .ant-pagination-prev,
+      .ant-pagination-next {
+        .ant-pagination-item-link {
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 8px;
+          color: rgba(255, 255, 255, 0.7);
+        }
+
+        &:hover .ant-pagination-item-link {
+          border-color: rgba(102, 126, 234, 0.5);
+          color: #667eea;
+        }
+      }
+
+      .ant-pagination-options {
+        .ant-select-selector {
+          background: rgba(255, 255, 255, 0.05) !important;
+          border: 1px solid rgba(255, 255, 255, 0.1) !important;
+          border-radius: 8px !important;
+        }
+
+        .ant-pagination-options-quick-jumper {
+          color: rgba(255, 255, 255, 0.5);
+
+          input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #fff;
+          }
+        }
+      }
+    }
+
+    // 操作按钮 - 链接样式
+    .ant-btn-link {
+      padding: 4px 10px;
+      height: auto;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+
+      &:not([disabled]) {
+        color: rgba(255, 255, 255, 0.65);
+
+        &:hover {
+          color: #667eea;
+          background: rgba(102, 126, 234, 0.1);
+        }
+      }
+
+      // 删除按钮
+      &.ant-btn-dangerous {
+        color: rgba(255, 255, 255, 0.65) !important;
+
+        &:hover {
+          color: #ef4444 !important;
+          background: rgba(239, 68, 68, 0.1);
+        }
+
+        &[disabled] {
+          color: rgba(255, 255, 255, 0.2) !important;
+        }
+      }
+
+      &[disabled] {
+        color: rgba(255, 255, 255, 0.25) !important;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // 角色标签
+  .ant-tag {
+    border-radius: 6px;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    
+    &.ant-tag-blue {
+      background: rgba(102, 126, 234, 0.15);
+      color: #8b9ff5;
+    }
+
+    &.ant-tag-green {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+    }
+
+    &.ant-tag-red {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+    }
+  }
+
+  // Switch 开关
+  .ant-switch {
+    background: rgba(255, 255, 255, 0.15);
+
+    &.ant-switch-checked {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+  }
+
+  // 状态标签
+  .status-tag {
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-weight: 500;
+    border: none;
+
+    &.active {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+    }
+
+    &.inactive {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+    }
+  }
+}
+
+// 弹窗表单样式
+.ant-modal {
+  .form-section {
+    margin-bottom: 24px;
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 16px;
+      padding-left: 12px;
+      border-left: 3px solid #667eea;
+    }
+  }
+
+  .ant-form-item {
+    margin-bottom: 20px;
+
+    .ant-form-item-label > label {
+      color: rgba(255, 255, 255, 0.7) !important;
+      font-weight: 500;
+    }
+  }
+
+  .ant-input, .ant-select-selector, .ant-input-number {
+    height: 42px;
+    
+    input {
+      height: 100%;
+    }
+  }
+
+  // 密码输入框 - 显示密码按钮在内部右侧
+  .ant-input-password {
+    position: relative;
+    padding-right: 40px;
+
+    .ant-input-suffix {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.4);
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: rgba(255, 255, 255, 0.7);
+      }
+    }
+  }
+
+  .ant-input-textarea {
+    textarea {
+      min-height: 100px;
+    }
+  }
+
+  // Tree 组件样式
+  .ant-tree {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+
+    .ant-tree-node-content-wrapper {
+      &:hover {
+        background: rgba(102, 126, 234, 0.15);
+      }
+    }
+
+    .ant-tree-node-selected {
+      background: rgba(102, 126, 234, 0.25) !important;
+    }
+
+    .ant-tree-checkbox-inner {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .ant-tree-checkbox-checked .ant-tree-checkbox-inner {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-color: transparent;
+
+      &::after {
+        border-color: #fff;
+      }
+    }
+
+    .ant-tree-checkbox-indeterminate .ant-tree-checkbox-inner {
+      &::after {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+    }
+  }
+}
+
+// 响应式
+@media (max-width: 768px) {
+  .manage-page {
+    padding: 16px;
+
+    .search-card {
+      .ant-form {
+        gap: 10px;
+      }
+
+      .ant-input,
+      .ant-select {
+        min-width: 100% !important;
+      }
+
+      .ant-btn-primary {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    .table-card {
+      .ant-table-thead > tr > th,
+      .ant-table-tbody > tr > td {
+        padding: 12px 14px !important;
+        font-size: 13px;
+      }
+
+      .table-toolbar {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+
+        .toolbar-left {
+          flex-wrap: wrap;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .manage-page {
+    padding: 12px;
+
+    .search-card {
+      .ant-card-body {
+        padding: 16px;
+      }
+    }
+
+    .table-card {
+      border-radius: 12px !important;
+
+      .ant-btn-link {
+        padding: 2px 6px;
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+@keyframes tableRowFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,580 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #0d1b2a 100%);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 4px;
+  
+  &:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  }
+}
+
+// 变量
+$primary-color: #667eea;
+$primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+$success-color: #10b981;
+$warning-color: #f59e0b;
+$error-color: #ef4444;
+$text-primary: #fff;
+$text-secondary: rgba(255, 255, 255, 0.6);
+$border-color: rgba(255, 255, 255, 0.1);
+$bg-color: #0f0f23;
+$glass-bg: rgba(255, 255, 255, 0.03);
+
+// 玻璃态效果
+.glass-effect {
+  background: $glass-bg;
+  backdrop-filter: blur(20px);
+  border: 1px solid $border-color;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+// 通用类
+.page-container {
+  padding: 24px;
+  min-height: calc(100vh - 64px - 48px);
+}
+
+.card {
+  background: $glass-bg;
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid $border-color;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.gradient-text {
+  background: $primary-gradient;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// 动画
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.6); }
+}
+
+.fade-in { animation: fadeIn 0.5s ease-out; }
+
+// 表格样式优化
+.ant-table-wrapper {
+  .ant-table {
+    background: transparent !important;
+    border-radius: 16px;
+    overflow: hidden;
+
+    .ant-table-container {
+      background: transparent !important;
+    }
+
+    .ant-table-content {
+      background: transparent !important;
+    }
+
+    table {
+      background: transparent !important;
+    }
+
+    .ant-table-thead > tr > th {
+      background: rgba(255, 255, 255, 0.04) !important;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.6) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+      padding: 16px 20px;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+
+      &::before {
+        display: none !important;
+      }
+    }
+
+    .ant-table-tbody {
+      background: transparent !important;
+
+      > tr {
+        transition: all 0.3s ease;
+        background: transparent !important;
+
+        > td {
+          background: transparent !important;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+          color: rgba(255, 255, 255, 0.85);
+          padding: 18px 20px;
+        }
+
+        &:hover > td {
+          background: rgba(102, 126, 234, 0.06) !important;
+        }
+
+        &:last-child > td {
+          border-bottom: none !important;
+        }
+      }
+    }
+
+    .ant-table-placeholder {
+      background: transparent !important;
+      
+      .ant-empty-description {
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      .ant-table-cell {
+        background: transparent !important;
+        border-bottom: none !important;
+      }
+    }
+
+    // 固定列背景
+    td.ant-table-cell-fix-left,
+    td.ant-table-cell-fix-right,
+    th.ant-table-cell-fix-left,
+    th.ant-table-cell-fix-right {
+      background: #12122a !important;
+    }
+
+    // 隐藏固定列阴影
+    .ant-table-cell-fix-left-last::after,
+    .ant-table-cell-fix-right-first::after {
+      box-shadow: none !important;
+    }
+
+    .ant-table-thead > tr > th.ant-table-cell-fix-left,
+    .ant-table-thead > tr > th.ant-table-cell-fix-right {
+      background: #1a1a3a !important;
+    }
+
+    .ant-table-tbody > tr > td.ant-table-cell-fix-left,
+    .ant-table-tbody > tr > td.ant-table-cell-fix-right {
+      background: #12122a !important;
+    }
+
+    .ant-table-tbody > tr:hover > td.ant-table-cell-fix-left,
+    .ant-table-tbody > tr:hover > td.ant-table-cell-fix-right {
+      background: #1e1e42 !important;
+    }
+  }
+
+  .ant-pagination {
+    padding: 16px 0;
+    
+    .ant-pagination-total-text {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .ant-pagination-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      
+      a { color: rgba(255, 255, 255, 0.7); }
+
+      &:hover {
+        border-color: rgba(102, 126, 234, 0.5);
+        a { color: #667eea; }
+      }
+
+      &-active {
+        background: $primary-gradient;
+        border-color: transparent;
+        a { color: #fff; }
+        &:hover a { color: #fff; }
+      }
+    }
+
+    .ant-pagination-prev, .ant-pagination-next {
+      .ant-pagination-item-link {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      &:hover .ant-pagination-item-link {
+        border-color: rgba(102, 126, 234, 0.5);
+        color: #667eea;
+      }
+    }
+
+    .ant-pagination-options {
+      .ant-select-selector {
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 8px !important;
+      }
+
+      .ant-pagination-options-quick-jumper {
+        color: rgba(255, 255, 255, 0.5);
+
+        input {
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 8px;
+          color: #fff;
+        }
+      }
+    }
+  }
+}
+
+// 按钮渐变
+.btn-gradient {
+  background: $primary-gradient;
+  border: none;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  &:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5);
+    
+    &::before { left: 100%; }
+  }
+}
+
+// Antd 组件优化 - 深色主题
+.ant-card {
+  background: $glass-bg !important;
+  backdrop-filter: blur(20px);
+  border-radius: 20px !important;
+  border: 1px solid $border-color !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+
+  .ant-card-head {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #fff;
+
+    .ant-card-head-title {
+      color: #fff;
+    }
+  }
+
+  .ant-card-body {
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.ant-btn-primary {
+  background: $primary-gradient !important;
+  border: none !important;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  font-weight: 600;
+  transition: all 0.3s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+  }
+}
+
+.ant-btn-default {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+  }
+}
+
+.ant-input, .ant-select-selector, .ant-picker, .ant-input-number {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  transition: all 0.3s;
+
+  &:hover {
+    border-color: rgba(102, 126, 234, 0.5) !important;
+  }
+
+  &:focus, &.ant-input-focused {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15) !important;
+  }
+
+  input {
+    color: #fff !important;
+    &::placeholder { color: rgba(255, 255, 255, 0.4) !important; }
+  }
+}
+
+// 修复 Input.Password / Input 带前缀后缀的 affix-wrapper 双 border 问题
+.ant-input-affix-wrapper {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 10px !important;
+  transition: all 0.3s;
+
+  &:hover {
+    border-color: rgba(102, 126, 234, 0.5) !important;
+  }
+
+  &:focus, &.ant-input-affix-wrapper-focused {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15) !important;
+  }
+
+  // 内部 input 不要再有 border
+  .ant-input {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
+
+// 密码输入框 - 显示密码按钮在内部右侧
+.ant-input-password {
+  position: relative;
+  padding-right: 40px !important;
+
+  .ant-input-suffix {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.4);
+    transition: color 0.3s ease;
+    z-index: 1;
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  input {
+    padding-right: 0 !important;
+  }
+}
+
+.ant-select {
+  .ant-select-arrow { color: rgba(255, 255, 255, 0.5); }
+  .ant-select-selection-placeholder { color: rgba(255, 255, 255, 0.4) !important; }
+  .ant-select-selection-item { color: #fff !important; }
+}
+
+.ant-select-dropdown {
+  background: rgba(30, 30, 60, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+
+  .ant-select-item {
+    color: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    margin: 4px;
+
+    &:hover {
+      background: rgba(102, 126, 234, 0.2) !important;
+    }
+
+    &-option-selected {
+      background: rgba(102, 126, 234, 0.3) !important;
+      color: #fff;
+    }
+  }
+}
+
+.ant-modal {
+  .ant-modal-content {
+    background: rgba(20, 20, 50, 0.95) !important;
+    backdrop-filter: blur(20px);
+    border-radius: 20px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+
+  .ant-modal-header {
+    background: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 20px 24px;
+
+    .ant-modal-title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+    }
+  }
+
+  .ant-modal-body {
+    padding: 24px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .ant-modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px 24px;
+  }
+
+  .ant-modal-close {
+    color: rgba(255, 255, 255, 0.5);
+    
+    &:hover { color: #fff; }
+  }
+}
+
+.ant-form-item-label > label {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.ant-message-notice-content {
+  background: rgba(30, 30, 60, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  color: #fff;
+}
+
+.ant-tag {
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.ant-empty-description {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+// 空状态图标颜色改为白色
+.ant-empty {
+  .ant-empty-image {
+    svg, path, rect, circle, ellipse, line, polyline, polygon {
+      fill: rgba(255, 255, 255, 0.25) !important;
+      stroke: rgba(255, 255, 255, 0.3) !important;
+    }
+  }
+
+  .ant-empty-img-simple-ellipse {
+    fill: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .ant-empty-img-simple-g {
+    stroke: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  .ant-empty-img-simple-path {
+    fill: rgba(255, 255, 255, 0.1) !important;
+  }
+}
+
+// 列表样式
+.ant-list {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.85);
+
+  .ant-list-item {
+    border-bottom-color: rgba(255, 255, 255, 0.06) !important;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .ant-list-empty-text {
+    color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+// Spin 加载
+.ant-spin {
+  color: #667eea;
+}
+
+// 树形选择器
+.ant-tree-select-dropdown {
+  background: rgba(30, 30, 60, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px !important;
+
+  .ant-select-tree {
+    background: transparent !important;
+    color: rgba(255, 255, 255, 0.8);
+
+    .ant-select-tree-node-content-wrapper:hover {
+      background: rgba(102, 126, 234, 0.2) !important;
+    }
+
+    .ant-select-tree-node-selected {
+      background: rgba(102, 126, 234, 0.3) !important;
+    }
+  }
+}
+
+// Popconfirm
+.ant-popconfirm {
+  .ant-popover-inner {
+    background: rgba(30, 30, 60, 0.95) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+  }
+
+  .ant-popconfirm-message-title {
+    color: #fff;
+  }
+}

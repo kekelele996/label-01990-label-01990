@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.admin.mapper.PermissionMapper">
+
+    <resultMap id="BaseResultMap" type="com.admin.entity.Permission">
+        <id column="id" property="id"/>
+        <result column="parent_id" property="parentId"/>
+        <result column="permission_code" property="permissionCode"/>
+        <result column="permission_name" property="permissionName"/>
+        <result column="permission_type" property="permissionType"/>
+        <result column="path" property="path"/>
+        <result column="icon" property="icon"/>
+        <result column="sort_order" property="sortOrder"/>
+        <result column="status" property="status"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, parent_id, permission_code, permission_name, permission_type, path, icon, sort_order, status, created_at, updated_at
+    </sql>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM sys_permission
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByPermissionCode" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM sys_permission
+        WHERE permission_code = #{permissionCode}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM sys_permission
+        ORDER BY sort_order, id
+    </select>
+
+    <select id="selectByRoleId" resultMap="BaseResultMap">
+        SELECT p.id, p.parent_id, p.permission_code, p.permission_name, p.permission_type, 
+               p.path, p.icon, p.sort_order, p.status, p.created_at, p.updated_at
+        FROM sys_permission p
+        INNER JOIN sys_role_permission rp ON p.id = rp.permission_id
+        WHERE rp.role_id = #{roleId}
+        ORDER BY p.sort_order, p.id
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT DISTINCT p.id, p.parent_id, p.permission_code, p.permission_name, p.permission_type, 
+               p.path, p.icon, p.sort_order, p.status, p.created_at, p.updated_at
+        FROM sys_permission p
+        INNER JOIN sys_role_permission rp ON p.id = rp.permission_id
+        INNER JOIN sys_user_role ur ON rp.role_id = ur.role_id
+        WHERE ur.user_id = #{userId} AND p.status = 1
+        ORDER BY p.sort_order, p.id
+    </select>
+
+    <select id="selectMenusByUserId" resultMap="BaseResultMap">
+        SELECT DISTINCT p.id, p.parent_id, p.permission_code, p.permission_name, p.permission_type, 
+               p.path, p.icon, p.sort_order, p.status, p.created_at, p.updated_at
+        FROM sys_permission p
+        INNER JOIN sys_role_permission rp ON p.id = rp.permission_id
+        INNER JOIN sys_user_role ur ON rp.role_id = ur.role_id
+        WHERE ur.user_id = #{userId} AND p.status = 1 AND p.permission_type = 'menu'
+        ORDER BY p.sort_order, p.id
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_permission (parent_id, permission_code, permission_name, permission_type, path, icon, sort_order, status)
+        VALUES (#{parentId}, #{permissionCode}, #{permissionName}, #{permissionType}, #{path}, #{icon}, #{sortOrder}, #{status})
+    </insert>
+
+    <update id="update">
+        UPDATE sys_permission
+        <set>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="permissionCode != null">permission_code = #{permissionCode},</if>
+            <if test="permissionName != null">permission_name = #{permissionName},</if>
+            <if test="permissionType != null">permission_type = #{permissionType},</if>
+            <if test="path != null">path = #{path},</if>
+            <if test="icon != null">icon = #{icon},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM sys_permission WHERE id = #{id}
+    </delete>
+
+    <select id="countByParentId" resultType="int">
+        SELECT COUNT(*) FROM sys_permission WHERE parent_id = #{parentId}
+    </select>
+</mapper>

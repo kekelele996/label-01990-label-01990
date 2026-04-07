@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.admin.mapper.AnnouncementMapper">
+
+    <resultMap id="BaseResultMap" type="com.admin.entity.Announcement">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="content" property="content"/>
+        <result column="type" property="type"/>
+        <result column="status" property="status"/>
+        <result column="is_top" property="isTop"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="publish_time" property="publishTime"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="creator_name" property="creatorName"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        a.id, a.title, a.content, a.type, a.status, a.is_top, a.created_by, a.publish_time, a.created_at, a.updated_at
+    </sql>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>, u.nickname as creator_name
+        FROM sys_announcement a
+        LEFT JOIN sys_user u ON a.created_by = u.id
+        WHERE a.id = #{id}
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>, u.nickname as creator_name
+        FROM sys_announcement a
+        LEFT JOIN sys_user u ON a.created_by = u.id
+        <where>
+            <if test="title != null and title != ''">
+                AND a.title LIKE CONCAT('%', #{title}, '%')
+            </if>
+            <if test="type != null">
+                AND a.type = #{type}
+            </if>
+            <if test="status != null">
+                AND a.status = #{status}
+            </if>
+        </where>
+        ORDER BY a.is_top DESC, a.created_at DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="selectCount" resultType="long">
+        SELECT COUNT(*)
+        FROM sys_announcement a
+        <where>
+            <if test="title != null and title != ''">
+                AND a.title LIKE CONCAT('%', #{title}, '%')
+            </if>
+            <if test="type != null">
+                AND a.type = #{type}
+            </if>
+            <if test="status != null">
+                AND a.status = #{status}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectLatest" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>, u.nickname as creator_name
+        FROM sys_announcement a
+        LEFT JOIN sys_user u ON a.created_by = u.id
+        WHERE a.status = 1
+        ORDER BY a.is_top DESC, a.publish_time DESC
+        LIMIT #{limit}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_announcement (title, content, type, status, is_top, created_by, publish_time)
+        VALUES (#{title}, #{content}, #{type}, #{status}, #{isTop}, #{createdBy}, #{publishTime})
+    </insert>
+
+    <update id="update">
+        UPDATE sys_announcement
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="isTop != null">is_top = #{isTop},</if>
+            <if test="publishTime != null">publish_time = #{publishTime},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM sys_announcement WHERE id = #{id}
+    </delete>
+
+    <update id="updateStatus">
+        UPDATE sys_announcement 
+        SET status = #{status}, publish_time = IF(#{status} = 1, NOW(), publish_time)
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateTop">
+        UPDATE sys_announcement SET is_top = #{isTop} WHERE id = #{id}
+    </update>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM sys_announcement
+    </select>
+
+    <select id="countByDateRange" resultType="long">
+        SELECT COUNT(*) FROM sys_announcement
+        WHERE created_at BETWEEN #{startDate} AND #{endDate}
+    </select>
+</mapper>

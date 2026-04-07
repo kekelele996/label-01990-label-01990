@@ -1,0 +1,39 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backend
+backend/target/
+backend/*.jar
+backend/*.log
+backend/logs/
+
+# Frontend
+frontend-admin/node_modules/
+frontend-admin/dist/
+frontend-admin/.cache/
+frontend-admin/*.local
+
+# Docker
+*.log
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Temp
+*.tmp
+*.temp
+*.swp
+*~
